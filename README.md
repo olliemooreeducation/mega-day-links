@@ -48,6 +48,15 @@ Add a new `.block` to `mega/index.html` with a card for the day's page and a car
 
 `mega/y10/mystery-gate.html` is the interactive Mystery Gate worksheet (now used on the Y10 day). It is a standalone page, so it can be linked or embedded in an iframe (`<iframe src="mystery-gate.html" style="width:100%;height:1500px;border:0">`); it hides the logo when embedded. Students' answers are saved in their own browser only, and the Print button gives a PDF copy.
 
+## Y9 arrival desks + digital Archetype Passport
+
+`mega/y9/arrival.html` replaces the printed Archetype Passport. One laptop per table, for 1 to 4 students.
+
+- **Setup:** pick how many students (1-4) and type first names (no surnames or school).
+- **Desks:** the five challenges, hints, toast activity and 2-minute timer. After each desk every student taps their name and rates their energy 1 (drained) to 5 (buzzing), with optional notes. Others only see a tick, not the number.
+- **Results:** each student's passport shows their five ratings, their highest desk (ties shown) and a "My team" box for when staff assign teams.
+- **Saves as you go** in local storage (keys start `mega9arr:`). Staff links at the bottom: "Change names" and "Next group: clear this laptop" (asks twice).
+
 ## Y9 digital team planning sheet
 
 `mega/y9/plan-1-big-ideas.html`, `plan-2-rapid-prototyping.html` and `plan-3-brand-prepare-pitch.html` replace the A1 team planning sheet. They share `planner.css` and `planner.js`.

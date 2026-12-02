@@ -3,39 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year 9 - Arrival desks</title>
-<meta name="description" content="The five arrival desks for MEGA's Year 9 AI-pprentice day.">
+<title>Year 9 - Arrival desks: Archetype Passport</title>
+<meta name="description" content="The five arrival desks and digital Archetype Passport for MEGA's Year 9 AI-pprentice day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
-.tab{flex:1;min-width:110px;background:#fff;border:2px solid var(--tf-line);border-radius:14px;color:var(--white);padding:12px 10px;font:800 1rem Roboto,sans-serif;cursor:pointer;text-align:center}
-.tab small{display:block;font:600 .75rem Roboto,sans-serif;color:var(--muted)}
-.tab[aria-selected=true]{border-color:var(--orange);background:var(--card2)}
-.desk{display:none}.desk.on{display:block}
+[hidden]{display:none!important}
+.screen{margin-top:22px}
 .panel{background:#fff;border:2px solid var(--tf-line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
-.panel h2{font-size:1.6rem;margin-bottom:6px}.panel h3{font-size:1.05rem;color:var(--orange);margin:18px 0 6px}
-.task{font-size:1.25rem;line-height:1.45}
+.panel h2{font-size:1.6rem;margin-bottom:6px}.panel h3{font-size:1.05rem;color:var(--tf-purple-2);margin:18px 0 6px}
+.task{font-size:1.25rem;line-height:1.45;margin:0}
 .need{color:var(--muted);font-weight:700;margin-top:10px}
-.timer{display:flex;align-items:center;gap:16px;margin-top:18px}
-.clock{font:900 2.6rem Roboto,sans-serif;min-width:3.2ch}
-.btn{background:var(--orange);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:800 1rem Roboto,sans-serif;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--white);border:2px solid var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--tf-purple);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:900 1.05rem Roboto,sans-serif;cursor:pointer}
+.btn:hover{background:var(--tf-purple-2)}
+.btn.ghost{background:#fff;color:var(--tf-text);border:2px solid var(--tf-line)}
+.btn.ghost:hover{border-color:var(--tf-purple-2);background:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{font-size:1.25rem;padding:16px 28px;border-radius:14px}
+
+/* ---- setup ---- */
+.setup h2{font-size:1.7rem;color:var(--tf-purple)}
+.setup p{font-size:1.15rem;line-height:1.5;margin:6px 0 0}
+.howmany{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+.hm{border:3px solid var(--tf-line);background:var(--tf-bg);border-radius:18px;padding:18px 8px 14px;cursor:pointer;font:900 2.4rem Roboto,sans-serif;color:var(--tf-text);display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .15s}
+.hm small{font:700 .9rem Roboto,sans-serif;color:var(--muted)}
+.hm .ppl{font-size:1.3rem;letter-spacing:2px}
+.hm:hover{border-color:var(--tf-purple-2)}
+.hm[aria-pressed=true]{border-color:var(--tf-purple);background:#F1EDFB;color:var(--tf-purple)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.names label{display:block;font-weight:700;color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.inp{width:100%;font:700 1.2rem Roboto,sans-serif;color:var(--tf-text);border:2px solid var(--tf-line);border-radius:12px;padding:12px 14px;background:var(--tf-bg)}
+.inp:focus{outline:none;border-color:var(--tf-purple-2);background:#fff}
+.err{color:#B3261E;font-weight:700;min-height:1.3em;margin:0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.rules div{background:var(--tf-bg);border-radius:14px;padding:12px 14px;font-size:1rem;line-height:1.4}
+.rules b{display:block;font-size:1.6rem;margin-bottom:2px}
+
+/* ---- group bar + tabs ---- */
+.groupbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.groupbar .lab{font-weight:700;color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--tf-line);border-radius:999px;padding:5px 12px 5px 6px;font-weight:700}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.85rem;flex:none}
+.saved{margin-left:auto;font-size:.9rem;font-weight:700;color:#1F7A4D}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 18px}
+.tab{position:relative;background:#fff;border:2px solid var(--tf-line);border-radius:14px;color:var(--tf-text);padding:12px 6px 10px;font:900 1rem Roboto,sans-serif;cursor:pointer;text-align:center}
+.tab small{display:block;font:600 .78rem Roboto,sans-serif;color:var(--muted);margin-top:2px}
+.tab:hover{border-color:var(--tf-purple-2)}
+.tab[aria-selected=true]{border-color:var(--tf-purple);box-shadow:inset 0 0 0 1px var(--tf-purple);background:#F6F3FD}
+.tab.done::after{content:"✓";position:absolute;top:-9px;right:-7px;width:24px;height:24px;border-radius:50%;background:#1F7A4D;color:#fff;font-size:.85rem;display:grid;place-items:center;border:2px solid #fff}
+.tab.final{background:var(--tf-purple);color:#fff;border-color:var(--tf-purple)}
+.tab.final small{color:#EDE7FB}
+.tab.final:disabled{background:#EEEFF2;color:var(--muted);border-color:var(--tf-line);cursor:default}
+.tab.final:disabled small{color:var(--muted)}
+@media (max-width:700px){.tabs{grid-template-columns:repeat(3,1fr)}}
+
+/* ---- desks ---- */
+.desk{display:none}.desk.on{display:block}
+.desk-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.desk-ico{width:54px;height:54px;border-radius:14px;background:#F1EDFB;display:grid;place-items:center;font-size:1.8rem;flex:none}
 ul.tips{margin:6px 0 0;padding-left:20px;line-height:1.6}
 .steps{display:grid;gap:8px;margin-top:10px}
-.step{display:flex;gap:12px;align-items:center;background:var(--card2);border:2px solid transparent;border-radius:12px;padding:10px 14px;font:700 1.05rem Roboto,sans-serif;color:var(--white);cursor:pointer;text-align:left;width:100%}
+.step{display:flex;gap:12px;align-items:center;background:var(--card2);border:2px solid transparent;border-radius:12px;padding:10px 14px;font:700 1.05rem Roboto,sans-serif;color:var(--tf-text);cursor:pointer;text-align:left;width:100%}
 .step .n{width:30px;height:30px;border-radius:50%;background:var(--tf-purple);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.step.keep{border-color:var(--lightblue)}.step.keep .n{background:var(--lightblue)}
+.step.keep{border-color:var(--tf-teal)}.step.keep .n{background:var(--tf-teal)}
 .step.cut{opacity:.4;text-decoration:line-through}
-.msg{margin-top:10px;color:var(--lightblue);font-weight:800;min-height:1.4em}
+.msg{margin-top:10px;color:var(--tf-teal);font-weight:800;min-height:1.4em}
 .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
-.flip{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:var(--card2);border:2px solid var(--pink);border-radius:14px;padding:16px;color:var(--white);text-align:left;cursor:pointer;font:600 1rem/1.5 Roboto,sans-serif}
+.flip{display:flex;flex-direction:column;align-items:flex-start;background:var(--card2);border:2px solid var(--tf-purple-2);border-radius:14px;padding:16px;color:var(--tf-text);text-align:left;cursor:pointer;font:600 1rem/1.5 Roboto,sans-serif}
 .flip b{display:block;font:800 1.2rem Roboto,sans-serif;margin-bottom:6px}
 .flip .back{display:none;margin-top:6px;color:var(--muted)}.flip.open .back{display:block}
 .hint{background:var(--card2);border-radius:12px;padding:10px 14px;margin-top:8px;color:var(--muted);display:none}.hint.on{display:block}
-.nav{display:flex;justify-content:space-between;margin-top:6px}
+
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock{font:900 2.8rem Roboto,sans-serif;min-width:3.2ch;color:var(--tf-purple);font-variant-numeric:tabular-nums}
+.clock.up{color:#B3261E}
+.tbar{flex:1;min-width:160px;height:12px;border-radius:99px;background:#E3DFEE;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--tf-purple-2);transition:width 1s linear}
+
+/* ---- rating ---- */
+.rate h2{font-size:1.35rem;margin:0 0 4px}
+.rate .sub{margin:0 0 14px;color:var(--muted);font-size:1.02rem}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.person{border:2px solid var(--tf-line);border-radius:16px;background:var(--tf-bg);overflow:hidden}
+.person.rated{border-color:#7CC79E;background:#F3FBF6}
+.p-top{width:100%;display:flex;align-items:center;gap:10px;padding:14px;background:none;border:0;cursor:pointer;font:900 1.15rem Roboto,sans-serif;color:var(--tf-text);text-align:left}
+.p-top .av{width:36px;height:36px;font-size:1.05rem}
+.p-top .st{margin-left:auto;font:700 .9rem Roboto,sans-serif;color:var(--tf-purple-2)}
+.person.rated .p-top .st{color:#1F7A4D}
+.p-body{padding:0 14px 14px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.face{border:2px solid var(--tf-line);background:#fff;border-radius:12px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:900 1rem Roboto,sans-serif;color:var(--tf-text);transition:transform .12s}
+.face span{font-size:1.6rem;line-height:1}
+.face:hover{transform:translateY(-2px);border-color:var(--tf-purple-2)}
+.face[aria-pressed=true]{border-color:var(--tf-purple);background:#F1EDFB;transform:scale(1.06)}
+.scale-ends{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--muted);margin:4px 2px 10px;text-transform:uppercase;letter-spacing:.05em}
+.p-body textarea{width:100%;min-height:64px;font:400 1rem/1.4 Roboto,sans-serif;border:2px solid var(--tf-line);border-radius:10px;padding:8px 10px;background:#fff;resize:vertical}
+.p-body textarea:focus{outline:none;border-color:var(--tf-purple-2)}
+.p-body label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.p-done{margin-top:10px;width:100%}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.allrated{margin:12px 0 0;font-weight:900;color:#1F7A4D;font-size:1.05rem}
+
+/* ---- results ---- */
+.res-intro{font-size:1.15rem;margin:0 0 16px}
+.passports{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start}
+@media (min-width:700px){.passports.n4{grid-template-columns:repeat(2,1fr)}}
+.pp{background:#fff;border:2px solid var(--tf-line);border-radius:20px;overflow:hidden}
+.pp-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--tf-purple);color:#fff}
+.pp-head .av{width:40px;height:40px;font-size:1.2rem;border:2px solid #fff}
+.pp-head b{font-size:1.3rem}
+.pp-head small{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tf-ice);font-weight:700}
+.pp-body{padding:16px 18px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:10px;font-weight:700}
+.bar .track{height:22px;border-radius:99px;background:#EEEFF2;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:#B9A5EE;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar.top .fill{background:var(--tf-purple)}
+.bar.top{color:var(--tf-purple)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.best{margin-top:14px;padding:14px;border-radius:14px;background:#E9FAFB;border:2px solid var(--tf-cyan)}
+.best small{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tf-teal);font-weight:900}
+.best b{display:block;font-size:1.3rem;margin-top:2px}
+.team{margin-top:12px}
+.team label{display:block;font-size:.85rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.team .inp{font-size:1.1rem;padding:10px 12px}
+.missing{color:var(--muted);font-size:.95rem;margin-top:10px}
+
+.staff{margin-top:36px;text-align:right;font-size:.85rem;color:var(--muted)}
+.staff button{font:700 .85rem Roboto,sans-serif;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;margin-left:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tf-text);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;z-index:99;transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:98}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -45,92 +146,341 @@ ul.tips{margin:6px 0 0;padding-left:20px;line-height:1.6}
     <img class="logo" src="../assets/mega-logo.png" alt="MEGA — Motivated, Educated Generation with Ambition"><a class="backlink" href="index.html">← Year 9 links</a>
   </div>
   <div class="hero">
-    <span class="eyebrow">Arrival activity</span>
+    <span class="eyebrow">Arrival activity &middot; Archetype Passport</span>
     <h1>Find your archetype</h1>
-    <p>Two minutes at each desk. There are no right answers. After each desk, circle on your passport how much energy it gave you.</p>
+    <p>Two minutes at each desk. There are no right answers. After each desk, everyone rates how much energy it gave them.</p>
   </div>
 
-  <div class="tabs" role="tablist" id="tabs"></div>
-
-  <section class="desk" id="d1">
-    <div class="panel">
-      <h2>Desk 1: Spark</h2>
-      <p class="task">Invent a gadget for someone who keeps losing things. Sketch it and list three features.</p>
-      <p class="need">You need: paper and a pen</p>
-      <h3>Need a nudge?</h3>
-      <ul class="tips"><li>What do people lose most? Keys, phones, PE kit, headphones?</li><li>Does your gadget find things, stop them being lost, or remind you?</li><li>Wild ideas are welcome. You can be sensible later.</li></ul>
-    </div>
-  </section>
-
-  <section class="desk" id="d2">
-    <div class="panel">
-      <h2>Desk 2: Make It</h2>
-      <p class="task">Build the tallest tower you can that stands on its own, using three sheets of paper.</p>
-      <p class="need">You need: three sheets of spare A4 paper. No tape or glue.</p>
-      <h3>The rules</h3>
-      <ul class="tips"><li>Folding and tearing only.</li><li>It must stand by itself for five seconds.</li><li>Measure by comparing with other towers at the desk.</li></ul>
-      <h3>Need a nudge?</h3>
-      <ul class="tips"><li>Rolled tubes are stronger than flat sheets.</li><li>A wide base stops it falling over.</li><li>If it falls, try again. That is how builders work.</li></ul>
-    </div>
-  </section>
-
-  <section class="desk" id="d3">
-    <div class="panel">
-      <h2>Desk 3: Tidy Up</h2>
-      <p class="task">These eight steps for making toast are messy. Cut them down to four clear steps without losing the meaning.</p>
-      <p class="need">Tap a step to keep it. Your taps set the order. Tap again to cut it.</p>
-      <div class="steps" id="steps"></div>
-      <div class="msg" id="stepmsg"></div>
-      <p><button class="btn ghost" id="reset">Start again</button></p>
-    </div>
-  </section>
-
-  <section class="desk" id="d4">
-    <div class="panel">
-      <h2>Desk 4: Spread It</h2>
-      <p class="task">Write one sentence to make a Year 5 pupil want to use your gadget, then one for a grandparent.</p>
-      <p class="need">You need: paper and a pen. Tap a card to find out more about each person.</p>
-      <div class="cards2">
-        <button class="flip" type="button"><b>A Year 5 pupil</b>Aged 9 or 10. Tap to read more.<span class="back">Loves games and silly ideas. Gets bored fast. Wants to know "what does it do?" in one line.</span></button>
-        <button class="flip" type="button"><b>A grandparent</b>Aged 70 or more. Tap to read more.<span class="back">Not always confident with tech. Wants it simple and safe. Worries about scams and tricky settings.</span></button>
+  <!-- ============ 1. SETUP ============ -->
+  <section class="screen" id="setup">
+    <div class="panel setup">
+      <h2>Who is at this laptop?</h2>
+      <p>Everyone gets their own passport. Pick how many of you there are.</p>
+      <div class="howmany" role="group" aria-label="How many students">
+        <button type="button" class="hm" data-n="1" aria-pressed="false">1<span class="ppl" aria-hidden="true">🙂</span><small>just me</small></button>
+        <button type="button" class="hm" data-n="2" aria-pressed="false">2<span class="ppl" aria-hidden="true">🙂🙂</span><small>students</small></button>
+        <button type="button" class="hm" data-n="3" aria-pressed="false">3<span class="ppl" aria-hidden="true">🙂🙂🙂</span><small>students</small></button>
+        <button type="button" class="hm" data-n="4" aria-pressed="false">4<span class="ppl" aria-hidden="true">🙂🙂🙂🙂</span><small>students</small></button>
+      </div>
+      <div class="names" id="names"></div>
+      <p class="err" id="setup-err" role="alert"></p>
+      <p><button type="button" class="btn big" id="start" disabled>Open our passports &rarr;</button></p>
+      <div class="rules">
+        <div><b>⏱️</b>About 2 minutes at each of the 5 desks.</div>
+        <div><b>⚡</b>After each desk, tap your name and rate your energy.</div>
+        <div><b>🏁</b>At the end, see which desk gave you the most energy.</div>
       </div>
     </div>
   </section>
 
-  <section class="desk" id="d5">
-    <div class="panel">
-      <h2>Desk 5: What If</h2>
-      <p class="task">A pretend app, FindMe, shows everyone's location to everyone, all the time. List three things that could go wrong and one fix for each.</p>
-      <p class="need">You need: paper and a pen. Try before you tap the hints.</p>
-      <p><button class="btn ghost" id="hintbtn">Show hints</button></p>
-      <div class="hint" id="hints"><ul class="tips"><li>Who might use it to follow someone?</li><li>What if someone is somewhere they should not tell people about?</li><li>What would you want to switch on or off?</li></ul></div>
+  <!-- ============ 2. DESKS ============ -->
+  <section class="screen" id="main" hidden>
+    <div class="groupbar"><span class="lab">Passports:</span><span id="chips"></span><span class="saved" id="saved">Saves as you go</span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+
+    <section class="desk" id="d1">
+      <div class="panel">
+        <div class="desk-head"><div class="desk-ico" aria-hidden="true">💡</div><h2>Desk 1: Spark</h2></div>
+        <p class="task">Invent a gadget for someone who keeps losing things. Sketch it and list three features.</p>
+        <p class="need">You need: paper and a pen</p>
+        <h3>Need a nudge?</h3>
+        <ul class="tips"><li>What do people lose most? Keys, phones, PE kit, headphones?</li><li>Does your gadget find things, stop them being lost, or remind you?</li><li>Wild ideas are welcome. You can be sensible later.</li></ul>
+      </div>
+    </section>
+
+    <section class="desk" id="d2">
+      <div class="panel">
+        <div class="desk-head"><div class="desk-ico" aria-hidden="true">🏗️</div><h2>Desk 2: Make It</h2></div>
+        <p class="task">Build the tallest tower you can that stands on its own, using three sheets of paper.</p>
+        <p class="need">You need: three sheets of spare A4 paper. No tape or glue.</p>
+        <h3>The rules</h3>
+        <ul class="tips"><li>Folding and tearing only.</li><li>It must stand by itself for five seconds.</li><li>Measure by comparing with other towers at the desk.</li></ul>
+        <h3>Need a nudge?</h3>
+        <ul class="tips"><li>Rolled tubes are stronger than flat sheets.</li><li>A wide base stops it falling over.</li><li>If it falls, try again. That is how builders work.</li></ul>
+      </div>
+    </section>
+
+    <section class="desk" id="d3">
+      <div class="panel">
+        <div class="desk-head"><div class="desk-ico" aria-hidden="true">🧹</div><h2>Desk 3: Tidy Up</h2></div>
+        <p class="task">These eight steps for making toast are messy. Cut them down to four clear steps without losing the meaning.</p>
+        <p class="need">Tap a step to keep it. Your taps set the order. Tap again to cut it.</p>
+        <div class="steps" id="steps"></div>
+        <div class="msg" id="stepmsg"></div>
+        <p><button class="btn ghost" id="reset" type="button">Start again</button></p>
+      </div>
+    </section>
+
+    <section class="desk" id="d4">
+      <div class="panel">
+        <div class="desk-head"><div class="desk-ico" aria-hidden="true">📣</div><h2>Desk 4: Spread It</h2></div>
+        <p class="task">Write one sentence to make a Year 5 pupil want to use your gadget, then one for a grandparent.</p>
+        <p class="need">You need: paper and a pen. Tap a card to find out more about each person.</p>
+        <div class="cards2">
+          <button class="flip" type="button"><b>A Year 5 pupil</b>Aged 9 or 10. Tap to read more.<span class="back">Loves games and silly ideas. Gets bored fast. Wants to know "what does it do?" in one line.</span></button>
+          <button class="flip" type="button"><b>A grandparent</b>Aged 70 or more. Tap to read more.<span class="back">Not always confident with tech. Wants it simple and safe. Worries about scams and tricky settings.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk" id="d5">
+      <div class="panel">
+        <div class="desk-head"><div class="desk-ico" aria-hidden="true">🤔</div><h2>Desk 5: What If</h2></div>
+        <p class="task">A pretend app, FindMe, shows everyone's location to everyone, all the time. List three things that could go wrong and one fix for each.</p>
+        <p class="need">You need: paper and a pen. Try before you tap the hints.</p>
+        <p><button class="btn ghost" id="hintbtn" type="button">Show hints</button></p>
+        <div class="hint" id="hints"><ul class="tips"><li>Who might use it to follow someone?</li><li>What if someone is somewhere they should not tell people about?</li><li>What would you want to switch on or off?</li></ul></div>
+      </div>
+    </section>
+
+    <div class="panel" id="timerpanel">
+      <div class="timer"><div class="clock" id="clock">2:00</div><div class="tbar" aria-hidden="true"><i id="tfill"></i></div><button class="btn" id="go" type="button">▶ Start 2 minutes</button><button class="btn ghost" id="stop" type="button">Reset</button></div>
+    </div>
+
+    <div class="panel rate" id="ratepanel">
+      <h2>⚡ How much energy did this desk give you?</h2>
+      <p class="sub">Tap your name, then pick a number. Keep your number to yourself: everyone else just sees a tick.</p>
+      <div class="people" id="people"></div>
+      <p class="allrated" id="allrated" hidden></p>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" id="prev" type="button">&larr; Previous desk</button>
+      <button class="btn" id="next" type="button">Next desk &rarr;</button>
     </div>
   </section>
 
-  <div class="panel">
-    <div class="timer"><div class="clock" id="clock">2:00</div><button class="btn" id="go">Start 2 minutes</button><button class="btn ghost" id="stop">Reset</button></div>
+  <!-- ============ 3. RESULTS ============ -->
+  <section class="screen" id="results" hidden>
+    <div class="groupbar"><span class="lab">Passports:</span><span id="chips2"></span></div>
+    <div class="panel">
+      <h2 style="font-size:1.7rem;color:var(--tf-purple)">🏁 Your passports</h2>
+      <p class="res-intro">The desk that gave you the most energy is your highest desk. When staff tell you your team, type it in.</p>
+      <div class="passports" id="passports"></div>
+    </div>
+    <div class="nav"><button class="btn ghost" id="backdesks" type="button">&larr; Back to the desks</button></div>
+  </section>
+
+  <div class="staff" id="staffbar" hidden>
+    <span>Staff:</span>
+    <button type="button" id="editgroup">Change names</button>
+    <button type="button" id="nextgroup">Next group: clear this laptop</button>
   </div>
 </div>
+
 <script>
-const names=[["1","Spark"],["2","Make It"],["3","Tidy Up"],["4","Spread It"],["5","What If"]];
-const tabs=document.getElementById('tabs');
-names.forEach(([n,t],i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML='Desk '+n+'<small>'+t+'</small>';b.onclick=()=>show(i);tabs.appendChild(b)});
-function show(i){document.querySelectorAll('.desk').forEach((d,j)=>d.classList.toggle('on',i===j));[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));stopT();history.replaceState(null,'','#'+(i+1))}
-// toast steps
-const S=["Wait","Take the toast out","Get the bread","Push the lever down","Find the toaster","Wait some more","Put the bread in","Wait for the pop"];
-let picked=[];const box=document.getElementById('steps'),msg=document.getElementById('stepmsg');
-function draw(){box.innerHTML='';S.forEach((s,i)=>{const b=document.createElement('button');const k=picked.indexOf(i);b.className='step'+(k>-1?' keep':(picked.length>=4?' cut':''));b.innerHTML='<span class="n">'+(k>-1?k+1:'')+'</span>'+s;b.onclick=()=>{if(k>-1)picked.splice(k,1);else if(picked.length<4)picked.push(i);draw()};box.appendChild(b)});msg.textContent=picked.length<4?(4-picked.length)+' to choose':'Four steps. Would a friend be able to follow them?'}
-document.getElementById('reset').onclick=()=>{picked=[];draw()};draw();
-document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
-document.getElementById('hintbtn').onclick=e=>{const on=document.getElementById('hints').classList.toggle('on');e.target.textContent=on?'Hide hints':'Show hints'};
-// timer
-let t=120,iv=null;const clock=document.getElementById('clock'),go=document.getElementById('go');
-function fmt(){clock.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-function stopT(){clearInterval(iv);iv=null;t=120;fmt();go.textContent='Start 2 minutes'}
-go.onclick=()=>{if(iv)return;go.textContent='Running...';iv=setInterval(()=>{t--;fmt();if(t<=0){clearInterval(iv);iv=null;go.textContent="Time's up!"}},1000)};
-document.getElementById('stop').onclick=stopT;
-const h=parseInt(location.hash.slice(1));show(h>=1&&h<=5?h-1:0);
-addEventListener('hashchange',()=>{const k=parseInt(location.hash.slice(1));if(k>=1&&k<=5)show(k-1)});
+(function () {
+  'use strict';
+  var PREFIX = 'mega9arr:';
+  var DESKS = [['1', 'Spark', '💡'], ['2', 'Make It', '🏗️'], ['3', 'Tidy Up', '🧹'], ['4', 'Spread It', '📣'], ['5', 'What If', '🤔']];
+  var AV = ['#4E259E', '#0C6382', '#7147DC', '#18191C'];
+  var FACES = [['😴', 'Drained'], ['😐', ''], ['🙂', ''], ['😃', ''], ['🤩', 'Buzzing']];
+  var $ = function (id) { return document.getElementById(id); };
+  var get = function (k) { try { return localStorage.getItem(PREFIX + k); } catch (e) { return null; } };
+  var set = function (k, v) { try { if (v === '' || v == null) localStorage.removeItem(PREFIX + k); else localStorage.setItem(PREFIX + k, v); savedNow(); } catch (e) { $('saved').textContent = 'Not saving! Tell a member of staff.'; } };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function savedNow() { var s = $('saved'); if (s) s.textContent = '● Saved on this laptop'; }
+
+  var names = []; try { names = JSON.parse(get('names') || '[]'); } catch (e) { names = []; }
+  var cur = +(get('desk') || 0), openP = -1;
+  function rating(d, p) { var v = +get('r.' + d + '.' + p); return v >= 1 && v <= 5 ? v : 0; }
+  function deskDone(d) { return names.length && names.every(function (_, p) { return rating(d, p); }); }
+  function allDone() { return DESKS.every(function (_, d) { return deskDone(d); }); }
+  function initial(n) { return (n.trim()[0] || '?').toUpperCase(); }
+  function chips() { return names.map(function (n, i) { return '<span class="chip"><span class="av" style="background:' + AV[i] + '">' + esc(initial(n)) + '</span>' + esc(n) + '</span>'; }).join(' '); }
+
+  /* ---------- setup ---------- */
+  var count = names.length || 0;
+  function drawNames(keep) {
+    var old = keep || [];
+    $('names').innerHTML = '';
+    for (var i = 0; i < count; i++) {
+      var w = document.createElement('div');
+      w.innerHTML = '<label for="nm' + i + '">' + (count === 1 ? 'Your first name' : 'Student ' + (i + 1) + ': first name') + '</label><input class="inp" id="nm' + i + '" maxlength="20" autocomplete="off" placeholder="First name only">';
+      w.querySelector('input').value = old[i] || '';
+      $('names').appendChild(w);
+    }
+    $('start').disabled = !count;
+    document.querySelectorAll('.hm').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-n') === count); });
+    var f = $('nm0'); if (f && !keep) f.focus();
+  }
+  document.querySelectorAll('.hm').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var keep = []; for (var i = 0; i < count; i++) { var el = $('nm' + i); if (el) keep.push(el.value); }
+      count = +b.getAttribute('data-n'); drawNames(keep.length ? keep : null); $('setup-err').textContent = '';
+    });
+  });
+  $('names').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var i = +e.target.id.slice(2); var n = $('nm' + (i + 1)); if (n) n.focus(); else $('start').click(); } });
+  $('start').addEventListener('click', function () {
+    var list = []; for (var i = 0; i < count; i++) list.push(($('nm' + i).value || '').trim());
+    if (list.some(function (n) { return !n; })) { $('setup-err').textContent = 'Everyone needs to type their first name.'; return; }
+    var lower = list.map(function (n) { return n.toLowerCase(); });
+    if (lower.some(function (n, i) { return lower.indexOf(n) !== i; })) { $('setup-err').textContent = 'Two names are the same. Add a surname initial, like Sam B.'; return; }
+    // if fewer students than before, drop the extra people's data
+    for (var p = list.length; p < Math.max(names.length, 4); p++) { DESKS.forEach(function (_, d) { set('r.' + d + '.' + p, ''); set('n.' + d + '.' + p, ''); }); set('team.' + p, ''); }
+    names = list; set('names', JSON.stringify(names));
+    go('main');
+  });
+
+  /* ---------- screens ---------- */
+  function go(which) {
+    ['setup', 'main', 'results'].forEach(function (s) { $(s).hidden = s !== which; });
+    $('staffbar').hidden = which === 'setup';
+    if (which === 'main') { $('chips').innerHTML = chips(); drawTabs(); show(cur); }
+    if (which === 'results') { $('chips2').innerHTML = chips(); drawResults(); }
+    set('screen', which);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- tabs + desks ---------- */
+  function drawTabs() {
+    var tabs = $('tabs'); tabs.innerHTML = '';
+    DESKS.forEach(function (d, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tab' + (deskDone(i) ? ' done' : ''); b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === cur); b.innerHTML = 'Desk ' + d[0] + '<small>' + d[1] + '</small>';
+      b.onclick = function () { show(i); }; tabs.appendChild(b);
+    });
+    var f = document.createElement('button'); f.type = 'button'; f.className = 'tab final';
+    var left = DESKS.filter(function (_, i) { return !deskDone(i); }).length;
+    f.disabled = left > 0; f.innerHTML = '🏁 Results<small>' + (left ? left + ' desk' + (left > 1 ? 's' : '') + ' to rate' : 'Ready!') + '</small>';
+    f.onclick = function () { go('results'); }; tabs.appendChild(f);
+  }
+  function show(i) {
+    cur = i; set('desk', String(i)); openP = -1;
+    document.querySelectorAll('.desk').forEach(function (d, j) { d.classList.toggle('on', i === j); });
+    [].forEach.call($('tabs').children, function (b, j) { if (j < 5) b.setAttribute('aria-selected', i === j); });
+    stopT(); drawPeople();
+    $('prev').disabled = i === 0;
+    $('next').innerHTML = i === 4 ? '🏁 See our passports' : 'Next desk &rarr;';
+    $('next').disabled = i === 4 && !allDone();
+  }
+  $('prev').onclick = function () { if (cur > 0) { show(cur - 1); window.scrollTo(0, 0); } };
+  $('next').onclick = function () { if (cur < 4) { show(cur + 1); window.scrollTo(0, 0); } else if (allDone()) go('results'); };
+
+  /* ---------- rating ---------- */
+  function drawPeople() {
+    var box = $('people'); box.innerHTML = '';
+    names.forEach(function (n, p) {
+      var r = rating(cur, p), open = openP === p;
+      var el = document.createElement('div'); el.className = 'person' + (r ? ' rated' : '');
+      var h = '<button type="button" class="p-top" aria-expanded="' + open + '"><span class="av" style="background:' + AV[p] + '">' + esc(initial(n)) + '</span>' + esc(n) +
+        '<span class="st">' + (r ? (open ? 'Change' : '✓ Rated') : (open ? '' : 'Tap to rate')) + '</span></button>';
+      if (open) {
+        h += '<div class="p-body"><div class="faces" role="group" aria-label="Energy from 1 drained to 5 buzzing">' +
+          FACES.map(function (f, k) { return '<button type="button" class="face" data-v="' + (k + 1) + '" aria-pressed="' + (r === k + 1) + '" aria-label="' + (k + 1) + (f[1] ? ' ' + f[1] : '') + '"><span>' + f[0] + '</span>' + (k + 1) + '</button>'; }).join('') +
+          '</div><div class="scale-ends"><span>Drained</span><span>Buzzing</span></div>' +
+          '<label for="nt' + p + '">Notes (optional)</label><textarea id="nt' + p + '" placeholder="What did you enjoy?"></textarea>' +
+          '<button type="button" class="btn p-done"' + (r ? '' : ' disabled') + '>Done: hide my answer</button></div>';
+      }
+      el.innerHTML = h; box.appendChild(el);
+      el.querySelector('.p-top').onclick = function () { openP = open ? -1 : p; drawPeople(); };
+      if (open) {
+        var ta = el.querySelector('textarea'); ta.value = get('n.' + cur + '.' + p) || '';
+        ta.oninput = function () { set('n.' + cur + '.' + p, ta.value); };
+        el.querySelectorAll('.face').forEach(function (f) {
+          f.onclick = function () {
+            set('r.' + cur + '.' + p, f.getAttribute('data-v'));
+            el.querySelectorAll('.face').forEach(function (o) { o.setAttribute('aria-pressed', o === f); });
+            el.classList.add('rated'); el.querySelector('.st').textContent = 'Change'; el.querySelector('.p-done').disabled = false;
+            afterRate();
+          };
+        });
+        el.querySelector('.p-done').onclick = function () { openP = -1; drawPeople(); };
+      }
+    });
+    var done = deskDone(cur);
+    $('allrated').hidden = !done;
+    $('allrated').textContent = cur < 4 ? '✓ Everyone has rated this desk. On to Desk ' + (cur + 2) + '!' : (allDone() ? '✓ All 5 desks rated. Time to see your passports!' : '✓ Everyone has rated this desk. Some earlier desks still need ratings.');
+  }
+  var wasAll = false;
+  function afterRate() {
+    var before = $('tabs').children[cur].classList.contains('done');
+    drawTabs(); show2();
+    if (deskDone(cur) && !before) { toast(cur < 4 ? 'Desk ' + (cur + 1) + ' done! ' + names.length + '/' + names.length + ' rated' : 'Desk 5 done!'); }
+    if (allDone() && !wasAll) { wasAll = true; confetti(); toast('All 5 desks rated. See your passports!'); }
+  }
+  function show2() {   // refresh the parts of the desk view that depend on ratings, keeping the open card
+    var done = deskDone(cur);
+    $('allrated').hidden = !done;
+    $('allrated').textContent = cur < 4 ? '✓ Everyone has rated this desk. On to Desk ' + (cur + 2) + '!' : (allDone() ? '✓ All 5 desks rated. Time to see your passports!' : '✓ Everyone has rated this desk. Some earlier desks still need ratings.');
+    $('next').disabled = cur === 4 && !allDone();
+  }
+
+  /* ---------- results ---------- */
+  function drawResults() {
+    var box = $('passports'); box.innerHTML = ''; box.classList.toggle('n4', names.length === 4);
+    names.forEach(function (n, p) {
+      var vals = DESKS.map(function (_, d) { return rating(d, p); }), mx = Math.max.apply(null, vals);
+      var tops = DESKS.filter(function (_, d) { return mx && vals[d] === mx; });
+      var el = document.createElement('div'); el.className = 'pp';
+      el.innerHTML = '<div class="pp-head"><span class="av" style="background:' + AV[p] + '">' + esc(initial(n)) + '</span><div><small>Archetype Passport</small><b>' + esc(n) + '</b></div></div>' +
+        '<div class="pp-body"><div class="bars">' + DESKS.map(function (d, k) {
+          return '<div class="bar' + (mx && vals[k] === mx ? ' top' : '') + '"><span>' + d[2] + ' ' + d[1] + '</span><div class="track"><div class="fill" data-w="' + (vals[k] * 20) + '"></div></div><span class="v">' + (vals[k] || '-') + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="best"><small>' + (tops.length > 1 ? 'My highest desks (a tie!)' : 'My highest desk') + '</small><b>' + (tops.length ? tops.map(function (d) { return d[2] + ' Desk ' + d[0] + ': ' + d[1]; }).join('<br>') : 'Not rated yet') + '</b></div>' +
+        '<div class="team"><label for="tm' + p + '">My team</label><input class="inp" id="tm' + p + '" maxlength="30" placeholder="Staff will tell you"></div>' +
+        (vals.some(function (v) { return !v; }) ? '<p class="missing">Some desks are not rated yet.</p>' : '') + '</div>';
+      box.appendChild(el);
+      var ti = el.querySelector('input'); ti.value = get('team.' + p) || ''; ti.oninput = function () { set('team.' + p, ti.value); };
+    });
+    requestAnimationFrame(function () { setTimeout(function () { document.querySelectorAll('.fill').forEach(function (f) { f.style.width = f.getAttribute('data-w') + '%'; }); }, 60); });
+  }
+  $('backdesks').onclick = function () { go('main'); };
+
+  /* ---------- staff ---------- */
+  $('nextgroup').onclick = function () {
+    if (!confirm('Clear all passports on this laptop for the next group?')) return;
+    if (!confirm('Are you sure? This cannot be undone.')) return;
+    Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); });
+    location.hash = ''; location.reload();
+  };
+  $('editgroup').onclick = function () { count = names.length; drawNames(names); go('setup'); };
+
+  /* ---------- desk activities (unchanged) ---------- */
+  var S = ['Wait', 'Take the toast out', 'Get the bread', 'Push the lever down', 'Find the toaster', 'Wait some more', 'Put the bread in', 'Wait for the pop'];
+  var picked = []; try { picked = JSON.parse(get('toast') || '[]'); } catch (e) { picked = []; }
+  function drawToast() {
+    var box = $('steps'), msg = $('stepmsg'); box.innerHTML = '';
+    S.forEach(function (s, i) {
+      var b = document.createElement('button'), k = picked.indexOf(i); b.type = 'button';
+      b.className = 'step' + (k > -1 ? ' keep' : (picked.length >= 4 ? ' cut' : ''));
+      b.innerHTML = '<span class="n">' + (k > -1 ? k + 1 : '') + '</span>' + s;
+      b.onclick = function () { if (k > -1) picked.splice(k, 1); else if (picked.length < 4) picked.push(i); set('toast', JSON.stringify(picked)); drawToast(); };
+      box.appendChild(b);
+    });
+    msg.textContent = picked.length < 4 ? (4 - picked.length) + ' to choose' : 'Four steps. Would a friend be able to follow them?';
+  }
+  $('reset').onclick = function () { picked = []; set('toast', ''); drawToast(); }; drawToast();
+  document.querySelectorAll('.flip').forEach(function (f) { f.onclick = function () { f.classList.toggle('open'); }; });
+  $('hintbtn').onclick = function (e) { var on = $('hints').classList.toggle('on'); e.target.textContent = on ? 'Hide hints' : 'Show hints'; };
+
+  /* ---------- timer ---------- */
+  var t = 120, iv = null, clock = $('clock'), goB = $('go');
+  function fmt() { clock.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); $('tfill').style.width = (t / 120 * 100) + '%'; clock.classList.toggle('up', t <= 0); }
+  function stopT() { clearInterval(iv); iv = null; t = 120; fmt(); goB.textContent = '▶ Start 2 minutes'; }
+  goB.onclick = function () { if (iv) return; goB.textContent = 'Running...'; iv = setInterval(function () { t--; fmt(); if (t <= 0) { clearInterval(iv); iv = null; goB.textContent = 'Time’s up! Rate it below'; document.getElementById('ratepanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 1000); };
+  $('stop').onclick = stopT;
+
+  /* ---------- toast + confetti ---------- */
+  var toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
+  var tt; function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('show'); }, 2600); }
+  function confetti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'); c.id = 'confetti'; document.body.appendChild(c);
+    var x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    var cols = ['#4E259E', '#7147DC', '#0C6382', '#5ED1DD', '#9EEEF2', '#FFC400'], P = [];
+    for (var i = 0; i < 150; i++) P.push({ x: c.width / 2 + (Math.random() - .5) * 200, y: c.height * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cols[i % 6], a: Math.random() * 6, s: (Math.random() - .5) * .3 });
+    var n = 0; (function tick() { x.clearRect(0, 0, c.width, c.height); n++;
+      P.forEach(function (p) { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.s; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+      if (n < 150) requestAnimationFrame(tick); else c.remove(); })();
+  }
+
+  /* ---------- start ---------- */
+  wasAll = allDone();
+  if (names.length) { var scr = get('screen'); go(scr === 'results' && allDone() ? 'results' : 'main'); }
+  else { drawNames(); go('setup'); }
+  var h = parseInt(location.hash.slice(1), 10); if (names.length && h >= 1 && h <= 5) show(h - 1);
+})();
 </script>
 </body>
 </html>
