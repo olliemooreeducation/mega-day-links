@@ -243,3 +243,7 @@ select.p { appearance: none; background-image: linear-gradient(45deg, transparen
 .tw-dlg-btns .ghost { border: 2px solid var(--tf-line); }
 @media (max-width: 760px) { .tw { grid-template-columns: 1fr; } .tw-wheel-wrap { max-width: 300px; } }
 .tw [hidden], .tw-log[hidden] { display: none !important; }
+
+/* Canva template button in the Session 1 task box */
+.canva-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; }
+.canva-go span { font-size: .98rem; color: var(--tf-muted); }
