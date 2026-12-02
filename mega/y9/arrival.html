@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Year 9 - Arrival desks: Archetype Passport</title>
-<meta name="description" content="The five arrival desks and digital Archetype Passport for MEGA's Year 9 AI-pprentice day.">
+<title>Year 9 - What Lights You Up?</title>
+<meta name="description" content="What Lights You Up? The five arrival desk challenges and digital passport for MEGA's Year 9 AI-pprentice day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -146,8 +146,8 @@ ul.tips{margin:6px 0 0;padding-left:20px;line-height:1.6}
     <img class="logo" src="../assets/mega-logo.png" alt="MEGA — Motivated, Educated Generation with Ambition"><a class="backlink" href="index.html">← Year 9 links</a>
   </div>
   <div class="hero">
-    <span class="eyebrow">Arrival activity &middot; Archetype Passport</span>
-    <h1>Find your archetype</h1>
+    <span class="eyebrow">Arrival activity</span>
+    <h1>What Lights You Up?</h1>
     <p>Two minutes at each desk. There are no right answers. After each desk, everyone rates how much energy it gave them.</p>
   </div>
 
@@ -413,7 +413,7 @@ ul.tips{margin:6px 0 0;padding-left:20px;line-height:1.6}
       var vals = DESKS.map(function (_, d) { return rating(d, p); }), mx = Math.max.apply(null, vals);
       var tops = DESKS.filter(function (_, d) { return mx && vals[d] === mx; });
       var el = document.createElement('div'); el.className = 'pp';
-      el.innerHTML = '<div class="pp-head"><span class="av" style="background:' + AV[p] + '">' + esc(initial(n)) + '</span><div><small>Archetype Passport</small><b>' + esc(n) + '</b></div></div>' +
+      el.innerHTML = '<div class="pp-head"><span class="av" style="background:' + AV[p] + '">' + esc(initial(n)) + '</span><div><small>My passport</small><b>' + esc(n) + '</b></div></div>' +
         '<div class="pp-body"><div class="bars">' + DESKS.map(function (d, k) {
           return '<div class="bar' + (mx && vals[k] === mx ? ' top' : '') + '"><span>' + d[2] + ' ' + d[1] + '</span><div class="track"><div class="fill" data-w="' + (vals[k] * 20) + '"></div></div><span class="v">' + (vals[k] || '-') + '</span></div>';
         }).join('') + '</div>' +

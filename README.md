@@ -48,7 +48,7 @@ Add a new `.block` to `mega/index.html` with a card for the day's page and a car
 
 `mega/y10/mystery-gate.html` is the interactive Mystery Gate worksheet (now used on the Y10 day). It is a standalone page, so it can be linked or embedded in an iframe (`<iframe src="mystery-gate.html" style="width:100%;height:1500px;border:0">`); it hides the logo when embedded. Students' answers are saved in their own browser only, and the Print button gives a PDF copy.
 
-## Y9 arrival desks + digital Archetype Passport
+## Y9 arrival activity: What Lights You Up? (digital passport)
 
 `mega/y9/arrival.html` replaces the printed Archetype Passport. One laptop per table, for 1 to 4 students.
 
