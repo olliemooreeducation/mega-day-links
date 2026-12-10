@@ -83,6 +83,16 @@
 .st-new::before, .st-check::before { content: "ADD THIS"; position: absolute; top: -17px; right: -6px; z-index: 2; background: #FFC400; color: #111; font: 900 .72rem Roboto, sans-serif; letter-spacing: .08em; padding: 3px 9px; border-radius: 99px; }
 .st-check::before { content: "CHECK THIS"; background: #00B7D4; color: #fff; }
 .mb-sep { font: 800 .8rem Roboto, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6b7a90; width: 100%; border-top: 2px dashed #c3cbd8; padding-top: 10px; margin-top: 4px; }
+/* ---- Extras dropdown (closed by default) ---- */
+.extras { margin-top: 40px; border: 2px solid var(--tf-line); border-radius: 14px; background: #fff; }
+.extras summary { cursor: pointer; list-style: none; padding: 12px 18px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.extras summary::-webkit-details-marker { display: none; }
+.extras summary::before { content: "\25B8"; font-size: .9rem; transition: transform .15s; }
+.extras[open] summary::before { transform: rotate(90deg); }
+.extras summary:hover { color: var(--tf-text); }
+.extras summary:focus-visible { outline: 3px solid var(--tf-purple-2); outline-offset: 2px; border-radius: 12px; }
+.extras-body { padding: 0 18px 18px; }
+.extras .block-intro { margin: 0 0 12px; }
 </style>
 </head>
 <body>
@@ -194,31 +204,30 @@
     </div>
   </div>
 
-  <div class="block" style="--accent: var(--tf-muted); --accent-ink: var(--tf-muted); --accent-rgb: 100,102,109;">
-    <div class="block-head">
-      <span class="block-time">Extras</span>
-      <span class="block-title">Quiz games</span>
+  <details class="extras">
+    <summary>Extras</summary>
+    <div class="extras-body">
+      <p class="block-intro">Only when a member of staff tells you. Type in the game PIN shown on the big screen.</p>
+      <div class="link-grid">
+        <a class="link-card clickable" href="https://kahoot.it/" target="_blank" rel="noopener" style="--accent: var(--tf-muted); --accent-rgb: 100,102,109;">
+          <div class="link-icon">🟣</div>
+          <div class="link-body">
+            <div class="link-name">Kahoot</div>
+            <div class="link-note">Join a Kahoot quiz</div>
+          </div>
+          <div class="link-go">↗</div>
+        </a>
+        <a class="link-card clickable" href="https://www.gimkit.com/join" target="_blank" rel="noopener" style="--accent: var(--tf-muted); --accent-rgb: 100,102,109;">
+          <div class="link-icon">🎮</div>
+          <div class="link-body">
+            <div class="link-name">Gimkit</div>
+            <div class="link-note">Join a Gimkit game</div>
+          </div>
+          <div class="link-go">↗</div>
+        </a>
+      </div>
     </div>
-    <p class="block-intro">Only when a member of staff tells you. Type in the game PIN shown on the big screen.</p>
-    <div class="link-grid">
-      <a class="link-card clickable" href="https://kahoot.it/" target="_blank" rel="noopener">
-        <div class="link-icon">🟣</div>
-        <div class="link-body">
-          <div class="link-name">Kahoot</div>
-          <div class="link-note">Join a Kahoot quiz</div>
-        </div>
-        <div class="link-go">↗</div>
-      </a>
-      <a class="link-card clickable" href="https://www.gimkit.com/join" target="_blank" rel="noopener">
-        <div class="link-icon">🎮</div>
-        <div class="link-body">
-          <div class="link-name">Gimkit</div>
-          <div class="link-note">Join a Gimkit game</div>
-        </div>
-        <div class="link-go">↗</div>
-      </a>
-    </div>
-  </div>
+  </details>
 
   <footer>
     <span>MEGA · Frontier Explorers (Y7 &amp; 8)</span>
