@@ -672,9 +672,24 @@
 
 <script>
   // ── CONFIG ────────────────────────────────────────
-  // Two digits per protocol: P-01=42, P-02=79, P-03=37, P-04=18 (PIN: 42793718)
-  const CORRECT_PIN = [4, 2, 7, 9, 3, 7, 1, 8];
-  const digits = CORRECT_PIN.map(() => 0);
+  // The PIN is not stored here. The page keeps only a one-way fingerprint of it
+  // (PBKDF2-SHA256, 250,000 rounds), so it cannot be read or worked back out from the code.
+  // To change the PIN, make a new PIN_SALT + PIN_HASH (see the README).
+  const PIN_LENGTH = 8;
+  const PIN_SALT = '8575d321bb5e9514a16993172cd4649e';
+  const PIN_ROUNDS = 250000;
+  const PIN_HASH = 'd5ed6957e5d392c6331ffd6108ad2024d4ccc6d2ddf34c4413527d9527268263';
+  const digits = Array(PIN_LENGTH).fill(0);
+  let checking = false;
+
+  async function pinMatches(entered) {
+    const enc = new TextEncoder();
+    const salt = new Uint8Array(PIN_SALT.match(/../g).map(h => parseInt(h, 16)));
+    const key = await crypto.subtle.importKey('raw', enc.encode(entered), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: PIN_ROUNDS }, key, 256);
+    const hex = Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+    return hex === PIN_HASH;
+  }
   let unlocked = false;
   let locked = false;
   let wrongAttempts = 0;
@@ -726,16 +741,19 @@
   }
 
   // ── ATTEMPT UNLOCK ────────────────────────────────
-  function attemptUnlock() {
-    if (unlocked || locked) return;
-    const correct = digits.every((d, i) => d === CORRECT_PIN[i]);
+  async function attemptUnlock() {
+    if (unlocked || locked || checking) return;
+    const btn = document.getElementById('unlockBtn');
+    if (!window.crypto || !crypto.subtle) { alert('Open this page from the website (https), not from a saved file.'); return; }
+    checking = true; btn.disabled = true;
+    let correct = false;
+    try { correct = await pinMatches(digits.join('')); } finally { checking = false; btn.disabled = false; }
     if (correct) {
       triggerWin();
       return;
     }
 
     wrongAttempts++;
-    const btn = document.getElementById('unlockBtn');
     const flash = document.getElementById('wrongFlash');
     btn.classList.remove('shake');
     void btn.offsetWidth;

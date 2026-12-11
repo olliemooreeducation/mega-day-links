@@ -68,6 +68,16 @@ Add a new `.block` to `mega/index.html` with a card for the day's page and a car
 - **Progress** bars, ticks and confetti when a box, page or STOP & CHECK is complete. Session 3 has a 2-minute rehearsal timer (6 slides x 20 seconds).
 - **Staff reset:** "Staff: clear this laptop for a new team" at the bottom of each page deletes all three sessions from that laptop (asks twice).
 
+## Y11 briefcase PIN
+
+`mega/y11/briefcase.html` does not contain the PIN. It stores a one-way fingerprint (PBKDF2-SHA256, 250,000 rounds, random salt) and checks the entered code against it, so the answer cannot be read from the page source. To change the PIN, run this and paste the two values into `PIN_SALT` and `PIN_HASH`:
+
+```
+python3 -c "import hashlib,os;s=os.urandom(16);print(s.hex());print(hashlib.pbkdf2_hmac('sha256',b'NEWPIN12',s,250000).hex())"
+```
+
+The page must be opened over https (the live site), not from a saved file, because the check uses the browser's Web Crypto.
+
 ## Folder structure
 
 ```
