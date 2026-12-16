@@ -4,7 +4,7 @@ Static links pages for event days, split into two regions:
 
 - **`index.html`** (site root): chooser with two big boxes, MEGA and TechFirst.
 - **`mega/`**: the MEGA site. One folder per year group, each with its own `index.html` links page plus any tools for that day. `mega/index.html` is the MEGA master page.
-- **`techfirst/`**: the TechFirst site. Placeholder ("Under construction") until activities and links are added.
+- **`techfirst/`**: the TechFirst site. `techfirst/index.html` is the student links page for TechFirst Days (Sphero, Base44, LEGO SPIKE Intruder Alert on 3-coach days only, Cyber Challenge, feedback).
 
 The **Feedback** button (top right of each page) goes to a different form per region:
 
@@ -92,6 +92,6 @@ mega/
   y11/                  Year 11 - Qubit by Qubit (links page, briefcase, hackathon landing, Quirk-E guide PDF)
   staff/                staff-only pages
 techfirst/
-  index.html            TechFirst links page (under construction)
+  index.html            TechFirst Day student links page
 y7-8/ y9/ y10/ y11/ staff/   redirect pages only: forward old addresses to mega/
 ```
