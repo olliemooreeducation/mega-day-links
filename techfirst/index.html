@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechFirst Links</title>
-<meta name="description" content="Quick-access links for TechFirst days.">
+<title>TechFirst Day Links</title>
+<meta name="description" content="Student links for TechFirst Days: Sphero, Base44, LEGO SPIKE and the Cyber Challenge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -12,10 +12,8 @@
 <style>
   .topbar { flex-wrap: wrap; row-gap: 14px; }
   .topbar .logo { height: 44px; max-width: 100%; }
-  .soon { background: #fff; border: 2px solid var(--tf-line); border-radius: 24px; padding: 48px 32px; text-align: center; margin-top: 12px; }
-  .soon .icon { font-size: 3.4rem; line-height: 1; }
-  .soon h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--tf-purple); margin: 16px 0 10px; }
-  .soon p { font-size: 1.2rem; line-height: 1.5; margin: 0; }
+  .tag-3 { display: inline-block; font-size: .78rem; font-weight: 900; letter-spacing: .04em; color: #fff; background: var(--tf-purple); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .link-card.placeholder { border-style: dashed; }
   @media (max-width: 560px) { .topbar .logo { height: 32px; } }
 </style>
 </head>
@@ -28,15 +26,124 @@
   </div>
 
   <div class="hero">
-    <h1>TechFirst Day Links</h1>
-    <p>Activities and links for TechFirst days.</p>
+    <span class="eyebrow">Robotics &middot; Artificial Intelligence &middot; Cyber Security</span>
+    <h1>TechFirst Day</h1>
+    <p>Every link you need today. Your coach will tell you which activity your group does first. Tap a card to open it in a new tab.</p>
   </div>
 
-  <div class="soon">
-    <div class="icon" aria-hidden="true">&#128679;</div>
-    <h2>Under construction</h2>
-    <p>TechFirst activities and links are coming soon.</p>
+  <div class="notice">
+    <strong>Golden rule:</strong> use your team name, never your real name, your school or photos of real people online, especially in AI tools. Your coach signs your team in, so you never need to create an account or share a password.
   </div>
+
+  <div class="block" style="--accent: var(--lightblue); --accent-rgb: var(--lightblue-rgb);">
+    <div class="block-head">
+      <span class="block-time">Robotics</span>
+      <span class="block-title">Sphero: earn your driving licence</span>
+    </div>
+    <p class="block-intro">Practise the three goals, pass the theory test round the cones, then take on the Maze, Space or Football mat.</p>
+    <div class="link-grid">
+      <a class="link-card clickable" href="https://edu.sphero.com/" target="_blank" rel="noopener">
+        <div class="link-icon">&#129302;</div>
+        <div class="link-body">
+          <div class="link-name">Sphero Edu</div>
+          <div class="link-note">Code your Sphero with blocks. On an iPad, open the Sphero Edu app instead</div>
+        </div>
+        <div class="link-go">&#8599;</div>
+      </a>
+      <div class="link-card disabled placeholder">
+        <div class="link-icon">&#128221;</div>
+        <div class="link-body">
+          <div class="link-name">Sphero activity sheet<span class="pill physical">Link coming soon</span></div>
+          <div class="link-note">Paperless version of the licence goals and theory test. Your coach has a paper copy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" style="--accent: var(--orange); --accent-rgb: var(--orange-rgb);">
+    <div class="block-head">
+      <span class="block-time">Artificial Intelligence</span>
+      <span class="block-title">Base44: describe it, play it, fix it</span>
+    </div>
+    <p class="block-intro">Describe your game in a few sentences: the player, what they do, and how you win or lose. Play it, find what the AI got wrong, then fix one thing at a time.</p>
+    <div class="link-grid">
+      <a class="link-card clickable" href="https://base44.com/" target="_blank" rel="noopener">
+        <div class="link-icon">&#127918;</div>
+        <div class="link-body">
+          <div class="link-name">Base44</div>
+          <div class="link-note">Build your game with AI. Your coach has already signed you in</div>
+        </div>
+        <div class="link-go">&#8599;</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="block" style="--accent: var(--purple); --accent-rgb: var(--purple-rgb);">
+    <div class="block-head">
+      <span class="block-time">Engineering</span>
+      <span class="block-title">LEGO SPIKE: Intruder Alert</span>
+      <span class="tag-3">3-coach days only</span>
+    </div>
+    <p class="block-intro">Finish the build, then program your alarm to tell a friend from an intruder. Skip this one if your day has two coaches.</p>
+    <div class="link-grid">
+      <a class="link-card clickable" href="https://spike.legoeducation.com/" target="_blank" rel="noopener">
+        <div class="link-icon">&#129521;</div>
+        <div class="link-body">
+          <div class="link-name">LEGO Education SPIKE App</div>
+          <div class="link-note">SPIKE Essential. Your coach has loaded the starter program</div>
+        </div>
+        <div class="link-go">&#8599;</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="block" style="--accent: var(--pink); --accent-ink: #0C6382; --accent-rgb: var(--pink-rgb);">
+    <div class="block-head">
+      <span class="block-time">Cyber Security</span>
+      <span class="block-title">Cyber Challenge</span>
+    </div>
+    <p class="block-intro">In the room you finish in. Join with the code on the big screen and use your team name only.</p>
+    <div class="link-grid">
+      <a class="link-card clickable" href="https://cyber-challenge-platform.vercel.app/join" target="_blank" rel="noopener">
+        <div class="link-icon">&#128272;</div>
+        <div class="link-body">
+          <div class="link-name">Cyber Challenge</div>
+          <div class="link-note">Spot the phishing, crack the passwords</div>
+        </div>
+        <div class="link-go">&#8599;</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="block" style="--accent: var(--green); --accent-rgb: var(--green-rgb);">
+    <div class="block-head">
+      <span class="block-time">Wrap-up</span>
+      <span class="block-title">Tell us what you thought</span>
+    </div>
+    <div class="link-grid">
+      <a class="link-card clickable" href="https://forms.fillout.com/t/4dPNqbRsbZus" target="_blank" rel="noopener">
+        <div class="link-icon">&#128172;</div>
+        <div class="link-body">
+          <div class="link-name">Student feedback</div>
+          <div class="link-note">Takes 3 minutes</div>
+        </div>
+        <div class="link-go">&#8599;</div>
+      </a>
+      <a class="link-card clickable" href="https://forms.fillout.com/t/ocvCNud5qSus" target="_blank" rel="noopener">
+        <div class="link-icon">&#127979;</div>
+        <div class="link-body">
+          <div class="link-name">Teacher feedback</div>
+          <div class="link-note">For school staff</div>
+        </div>
+        <div class="link-go">&#8599;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>TechFirst Day</span>
+    <span>Bookmark this page on student laptops</span>
+  </footer>
 
 </div>
 </body>
