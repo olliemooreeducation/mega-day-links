@@ -13,7 +13,8 @@
   .topbar { flex-wrap: wrap; row-gap: 14px; }
   .topbar .logo { height: 44px; max-width: 100%; }
   .tag-3 { display: inline-block; font-size: .78rem; font-weight: 900; letter-spacing: .04em; color: #fff; background: var(--tf-purple); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-  .link-card.placeholder { border-style: dashed; }
+  .app-icon { background: none !important; }
+  .app-icon img { width: 46px; height: 46px; border-radius: 12px; display: block; }
   @media (max-width: 560px) { .topbar .logo { height: 32px; } }
 </style>
 </head>
@@ -45,16 +46,16 @@
       <a class="link-card clickable" href="https://edu.sphero.com/" target="_blank" rel="noopener">
         <div class="link-icon">&#129302;</div>
         <div class="link-body">
-          <div class="link-name">Sphero Edu</div>
-          <div class="link-note">Code your Sphero with blocks. On an iPad, open the Sphero Edu app instead</div>
+          <div class="link-name">Sphero Edu on the web</div>
+          <div class="link-note">Only if your coach tells you to use the web version</div>
         </div>
         <div class="link-go">&#8599;</div>
       </a>
-      <div class="link-card disabled placeholder">
-        <div class="link-icon">&#128221;</div>
+      <div class="link-card disabled">
+        <div class="link-icon app-icon"><img src="assets/sphero-edu-icon.png" alt=""></div>
         <div class="link-body">
-          <div class="link-name">Sphero activity sheet<span class="pill physical">Link coming soon</span></div>
-          <div class="link-note">Paperless version of the licence goals and theory test. Your coach has a paper copy</div>
+          <div class="link-name">Look for this app<span class="pill installed">iPad or laptop</span></div>
+          <div class="link-note">Sphero runs in the Sphero Edu app. Your coach usually has it open for you. If not, find this icon on your iPad or laptop</div>
         </div>
       </div>
     </div>
