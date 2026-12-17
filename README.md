@@ -13,6 +13,11 @@ The **Feedback** button (top right of each page) goes to a different form per re
 
 **Old addresses still work.** The MEGA pages used to live at the root (`y7-8/`, `y10/` and so on). Each old `.html` path now holds a tiny redirect page that forwards to the same page under `mega/`, so bookmarks, QR codes and slide links keep working. Point new links at `mega/...` directly.
 
+## Teacher follow-up emails
+
+- **`email-assets/`**: the TechFirst banner and IN4.0 | MEGA footer images used in the HTML follow-up emails sent to teachers after each day. Emails load them from this site, so don't rename or move them.
+- **`follow-up/`**: the student reflection sheets (Word) that the follow-up emails link to, one per day.
+
 ## Putting it on GitHub Pages
 
 1. Create a repo (or use an existing one) and add these files to the root — keep `assets/` and each day's `.html` file exactly as they are.
